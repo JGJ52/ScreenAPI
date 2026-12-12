@@ -1,6 +1,6 @@
 package dev.jgj52.screenapi.screen;
 
-import dev.jgj52.screenapi.version.VWIdget;
+import dev.jgj52.screenapi.version.VWidget;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -128,7 +128,7 @@ public abstract class BetterScreen extends Screen {
         int max = 0;
         for (Widget<?> widget : widgets) {
             if (widget.pinned) continue;
-            if (!VWIdget.isVisible(widget.widget)) continue;
+            if (!VWidget.isVisible(widget.widget)) continue;
             int wy = widget.widget.getY() - scrollOffset;
             min = Math.min(min, wy);
             max = Math.max(max, wy + widget.widget.getHeight());
