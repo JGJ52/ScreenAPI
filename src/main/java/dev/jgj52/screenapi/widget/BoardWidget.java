@@ -1,8 +1,6 @@
 package dev.jgj52.screenapi.widget;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
@@ -51,11 +49,11 @@ public class BoardWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        renderBoard(graphics, mouseX, mouseY, a);
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(); int mouseY = graphics.mouseY(); float a = graphics.partialTicks();
+        renderBoard(graphics);
     }
 
-    protected void renderBoard(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void renderBoard(@NotNull GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(); int mouseY = graphics.mouseY(); float a = graphics.partialTicks();
         graphics.fill(
                 getX(),
                 getY(),
@@ -79,11 +77,6 @@ public class BoardWidget extends AbstractWidget {
                     color
             );
         }
-    }
-
-    @Override
-    protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {
-
     }
 
     @Override

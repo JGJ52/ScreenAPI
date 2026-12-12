@@ -1,8 +1,6 @@
 package dev.jgj52.screenapi.widget;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
@@ -16,7 +14,7 @@ public class DownArrow extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(); int mouseY = graphics.mouseY(); float a = graphics.partialTicks();
         if (!this.visible) return;
 
         int backgroundColor = this.isHoveredOrFocused() ? 0xFF555555 : 0xFF333333;
@@ -48,12 +46,6 @@ public class DownArrow extends AbstractWidget {
             graphics.fill(left, ly + i, right, ly + i + 1, color);
         }
     }
-
-    @Override
-    protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {
-
-    }
-
 
     @Override
     public void setFocused(boolean focused) {

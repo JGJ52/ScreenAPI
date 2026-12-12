@@ -3,8 +3,6 @@ package dev.jgj52.screenapi.widget;
 import dev.jgj52.screenapi.util.DrawHelper;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -68,7 +66,7 @@ public class ItemWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(); int mouseY = graphics.mouseY(); float a = graphics.partialTicks();
         if (isHovered()) {
             DrawHelper.drawBox(
                     graphics,
@@ -114,11 +112,6 @@ public class ItemWidget extends AbstractWidget {
                 getY() + (height - font.lineHeight) / 2,
                 0xFF_FFFFFF
         );
-    }
-
-    @Override
-    protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {
-
     }
 
     @Override

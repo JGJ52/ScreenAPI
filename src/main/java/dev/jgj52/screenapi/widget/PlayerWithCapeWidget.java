@@ -2,12 +2,9 @@ package dev.jgj52.screenapi.widget;
 
 import com.google.gson.JsonPrimitive;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -107,11 +104,11 @@ public class PlayerWithCapeWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        renderPlayer(graphics, mouseX, mouseY, a);
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(); int mouseY = graphics.mouseY(); float a = graphics.partialTicks();
+        renderPlayer(graphics);
     }
 
-    protected void renderPlayer(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void renderPlayer(@NotNull GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(); int mouseY = graphics.mouseY(); float a = graphics.partialTicks();
         if (background) {
             graphics.fill(
                     getX(),
@@ -140,12 +137,7 @@ public class PlayerWithCapeWidget extends AbstractWidget {
 
     @Override
     protected void onDrag(@NotNull MouseButtonEvent event, double dx, double dy) {
-        rotationX = Mth.clamp(this.rotationX - (float) -dy * 2.5f, 140.0f, 220.0f);
+        rotationX = Math.clamp(this.rotationX - (float) -dy * 2.5f, 140.0f, 220.0f);
         rotationY += (float) dx * 2.5f;
-    }
-
-    @Override
-    protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {
-
     }
 }

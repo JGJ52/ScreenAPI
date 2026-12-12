@@ -1,5 +1,6 @@
 package dev.jgj52.screenapi.screen;
 
+import dev.jgj52.screenapi.version.VWIdget;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -34,7 +35,7 @@ public abstract class BetterScreen extends Screen {
     //? < 26.1 {
     /*@Override
     *///? }
-    public void render(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(@NotNull GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(); int mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
         for (Widget<?> w : widgets) {
             AbstractWidget widget = w.widget;
 
@@ -46,19 +47,26 @@ public abstract class BetterScreen extends Screen {
             if (isOffscreen) continue;
 
             widget.
-                    //? >= 26.1 {
+                    //? if >= 26.1 {
                     extractRenderState
                     //? } else {
                     /*render
                     *///? }
-            (graphics, mouseX, mouseY, partialTick);
+            (
+                    graphics
+                    //? if < 26.4 {
+                    /*,mouseX
+                    ,mouseY
+                    ,partialTick
+                    *///? }
+            );
         }
     }
 
     //? >= 26.1 {
     @Override
-    public final void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        render(graphics, mouseX, mouseY, a);
+    public final void extractRenderState(@NotNull GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(); int mouseY = graphics.mouseY(); float a = graphics.partialTicks();
+        render(graphics);
     }
     //? }
 
@@ -120,7 +128,7 @@ public abstract class BetterScreen extends Screen {
         int max = 0;
         for (Widget<?> widget : widgets) {
             if (widget.pinned) continue;
-            if (!widget.widget.visible) continue;
+            if (!VWIdget.isVisible(widget.widget)) continue;
             int wy = widget.widget.getY() - scrollOffset;
             min = Math.min(min, wy);
             max = Math.max(max, wy + widget.widget.getHeight());
