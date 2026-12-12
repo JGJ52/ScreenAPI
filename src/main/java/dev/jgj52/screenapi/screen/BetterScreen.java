@@ -32,7 +32,7 @@ public abstract class BetterScreen extends Screen {
 
     protected abstract int getScrollSpeed();
 
-    //? < 26.1 {
+    //? if < 26.1 {
     /*@Override
     *///? }
     public void render(@NotNull GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(); int mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
@@ -63,7 +63,7 @@ public abstract class BetterScreen extends Screen {
         }
     }
 
-    //? >= 26.1 {
+    //? if >= 26.1 {
     @Override
     public final void extractRenderState(@NotNull GuiGraphicsExtractor graphics) { int mouseX = graphics.mouseX(); int mouseY = graphics.mouseY(); float a = graphics.partialTicks();
         render(graphics);
@@ -87,7 +87,7 @@ public abstract class BetterScreen extends Screen {
 
     @Override
     public void resize(
-            //? <= 1.21.9 {
+            //? if <= 1.21.9 {
             /*net.minecraft.client.Minecraft minecraft,
             *///? }
             int width,

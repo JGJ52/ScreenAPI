@@ -3,7 +3,7 @@ package dev.jgj52.screenapi.version;
 public class VWIdget {
     public static boolean isVisible(net.minecraft.client.gui.components.AbstractWidget widget) {
         return widget.
-            //? >= 26.4 {
+            //? if >= 26.4 {
                 isVisible()
              //? } else {
                 /*visible

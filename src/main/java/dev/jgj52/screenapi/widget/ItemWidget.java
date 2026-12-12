@@ -89,7 +89,7 @@ public class ItemWidget extends AbstractWidget {
         }
 
         graphics.
-                //? >= 26.1 {
+                //?  if >= 26.1 {
                 fakeItem
                 //? } else {
                 /*renderFakeItem
@@ -100,7 +100,7 @@ public class ItemWidget extends AbstractWidget {
                 getY() + (height - 16) / 2
         );
         graphics.
-                //? >= 26.1 {
+                //? if >= 26.1 {
                 text
                 //? } else {
                 /*drawString
