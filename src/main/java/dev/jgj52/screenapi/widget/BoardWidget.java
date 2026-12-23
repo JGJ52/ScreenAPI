@@ -29,7 +29,7 @@ public class BoardWidget extends AbstractWidget {
 
     private final List<Consumer<Integer>> onDraw = new ArrayList<>();
     private void draw(int pixel) {
-        pixels[pixel] = color;
+        if (onDraw.isEmpty()) pixels[pixel] = color;
         onDraw.forEach(onDraw -> onDraw.accept(pixel));
     }
     public void onDraw(Consumer<Integer> onDraw) {
@@ -38,6 +38,10 @@ public class BoardWidget extends AbstractWidget {
 
     public int getColor(int pixel) {
         return pixels[pixel];
+    }
+
+    public void setColor(int pixel, int color) {
+        pixels[pixel] = color;
     }
 
     public BoardWidget(int x, int y, int width, int height) {
